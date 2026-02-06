@@ -1,0 +1,8 @@
+[phases.setup]
+nixPkgs = ["nodejs"]
+
+[phases.build]
+cmds = ["npm init -y", "npm install serve"]
+
+[start]
+cmd = "npx serve -s . -l 3000"
