@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wake Up with CrAIg - Campaign Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --att-blue: #009FDB;
+            --att-dark: #0057B8;
+            --dark: #0a0a0a;
+            --dark-surface: #141414;
+            --dark-card: #1a1a1a;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent: #00D4FF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(180deg, var(--dark) 0%, #0a1628 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 159, 219, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 159, 219, 0.1);
+            border: 1px solid rgba(0, 159, 219, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            color: var(--att-blue);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            line-height: 0.95;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text) 0%, var(--att-blue) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 0.4em;
+            font-weight: 400;
+            color: var(--text-muted);
+            -webkit-text-fill-color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--att-blue);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-muted);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--att-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--att-blue);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--att-blue);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--dark-card);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 159, 219, 0.3);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--att-blue), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--att-blue), var(--accent));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--att-blue);
+            border-radius: 50%;
+            transform: translateX(-5px);
+            box-shadow: 0 0 20px var(--att-blue);
+        }
+
+        .timeline-date {
+            font-size: 0.875rem;
+            color: var(--att-blue);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            color: var(--text-muted);
+        }
+
+        /* Team Grid */
+        .team-section {
+            background: var(--dark-surface);
+            padding: 6rem 2rem;
+            margin: 0 -100vw;
+            padding-left: calc(50vw - 600px + 2rem);
+            padding-right: calc(50vw - 600px + 2rem);
+        }
+
+        .team-category {
+            margin-bottom: 3rem;
+        }
+
+        .team-category h3 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--att-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0, 159, 219, 0.3);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .team-member {
+            padding: 1rem;
+            background: var(--dark-card);
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .team-member-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-member-role {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        /* Quote */
+        .quote-section {
+            text-align: center;
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--dark) 0%, #0a1628 50%, var(--dark) 100%);
+        }
+
+        .quote {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 300;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.4;
+        }
+
+        .quote-author {
+            color: var(--att-blue);
+            font-weight: 600;
+        }
+
+        /* Tech Section */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tech-card {
+            background: linear-gradient(135deg, rgba(0, 159, 219, 0.1) 0%, rgba(0, 212, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 159, 219, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .tech-card h3 {
+            color: var(--accent);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .tech-card ul {
+            list-style: none;
+        }
+
+        .tech-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+        }
+
+        .tech-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* Links */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--dark-card);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .link-card:hover {
+            border-color: var(--att-blue);
+            background: rgba(0, 159, 219, 0.1);
+        }
+
+        .link-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--att-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .link-text {
+            font-weight: 500;
+        }
+
+        .link-url {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer-credits {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .team-section {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">CrAIg</div>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#stunt">The Stunt</a></li>
+            <li><a href="#tech">Tech</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#press">Press</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>⚡</span> AT&T Business Campaign 2025
+        </div>
+        <h1>
+            Wake Up with CrAIg
+            <span>Campaign Deep Dive</span>
+        </h1>
+        <p class="hero-tagline">How Craig Robinson "quit comedy" and fooled the entire internet with an AI alarm clock.</p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-value">Billions</div>
+                <div class="stat-label">Impressions</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">50</div>
+                <div class="stat-label">Clocks Built</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">365</div>
+                <div class="stat-label">Days of Content</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Office Stars</div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <section id="overview">
+        <div class="section-header">
+            <div class="section-label">The Campaign</div>
+            <h2 class="section-title">It's Not Magic. It's CrAIg.</h2>
+            <p class="section-subtitle">Craig Robinson "quits comedy" to become an entrepreneur, launching an AI-powered alarm clock designed to motivate small business owners.</p>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">🎬</div>
+                <h3>The Office Reunion</h3>
+                <p>Craig Robinson reunites with Ellie Kemper, Angela Kinsey, Creed Bratton, and Oscar Nuñez for the first time since the show ended.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>AI-Powered Product</h3>
+                <p>A physical alarm clock featuring holographic Craig, AI-generated voice matching his tone and timing, with 365 days of unique content.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📺</div>
+                <h3>Year 2 of the Saga</h3>
+                <p>Follows 2024's "Sleep with Rain" with Rainn Wilson. AT&T Business continues the "Office cast as entrepreneurs" creative platform.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="stunt">
+        <div class="section-header">
+            <div class="section-label">The Viral Stunt</div>
+            <h2 class="section-title">How They Fooled Everyone</h2>
+            <p class="section-subtitle">A masterclass in earned media: billboards, leaked videos, and 10+ days of genuine speculation.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Late June 2025</div>
+                <div class="timeline-title">Phase 1: The Setup</div>
+                <p class="timeline-content">Billboards appeared across Los Angeles: "Craig Robinson is Quitting Comedy" styled in AT&T blue. A "leaked" video surfaced of Robinson announcing retirement at a packed comedy club. No brand attribution — pure mystery.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">July 3-4, 2025</div>
+                <div class="timeline-title">Phase 2: Social Confirmation</div>
+                <p class="timeline-content">Craig posted on Instagram: "I'm officially quitting comedy to focus on my true calling." Media picked it up as real news — Variety, Deadline, IGN, EW all reported it straight.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">July 9, 2025</div>
+                <div class="timeline-title">Phase 3: The Reveal</div>
+                <p class="timeline-content">Full campaign launch with hero spot featuring The Office reunion. The "retirement" was revealed as an elaborate prank for AT&T Business. Craig had to tell his own dad "I'll call you back" to avoid spoiling it.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <blockquote class="quote">"A thousand percent. Everybody was fooled. My father was like, 'What's this going on?' I was like, 'I'll call you back, Dad.'"</blockquote>
+        <cite class="quote-author">— Craig Robinson, SDCC 2025</cite>
+    </section>
+
+    <section id="tech">
+        <div class="section-header">
+            <div class="section-label">The Technology</div>
+            <h2 class="section-title">Built by Tool of NA</h2>
+            <p class="section-subtitle">AI voice cloning, holographic likeness, and a content engine that never repeats.</p>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <h3>AI Cloning Process</h3>
+                <ul>
+                    <li>Voice model trained on Craig's tone + timing</li>
+                    <li>AI likeness for holographic display</li>
+                    <li>Knowledge base of "Craigisms"</li>
+                    <li>Photography for latent space puppeting</li>
+                </ul>
+            </div>
+            <div class="tech-card">
+                <h3>Content Engine</h3>
+                <ul>
+                    <li>Dynamic AI + pre-recorded "heaters"</li>
+                    <li>Three content pillars (motivational, comedic, holiday)</li>
+                    <li>Brand guardrails without over-sanitizing</li>
+                    <li>Real-time behavioral learning</li>
+                </ul>
+            </div>
+            <div class="tech-card">
+                <h3>Physical Production</h3>
+                <ul>
+                    <li>50 fully functional units fabricated</li>
+                    <li>Shipped to influencers and press</li>
+                    <li>Holographic display technology</li>
+                    <li>Sunset mode for post-campaign longevity</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="team-section" id="team">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <div class="section-label">Credits</div>
+                <h2 class="section-title">The Team</h2>
+            </div>
+
+            <div class="team-category">
+                <h3>Client — AT&T</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-member-name">Kellyn Smith Kenny</div>
+                        <div class="team-member-role">Chief Marketing & Growth Officer</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Valerie Vargas</div>
+                        <div class="team-member-role">SVP Creative Content & Advertising</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-category">
+                <h3>Agency — West BBDO</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-member-name">Matt Miller</div>
+                        <div class="team-member-role">CEO / Chief Creative Officer</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Joe Rivas</div>
+                        <div class="team-member-role">President AT&T & Global Clients</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Nicole Granese</div>
+                        <div class="team-member-role">Chief Strategy Officer</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Danger Bea</div>
+                        <div class="team-member-role">Executive Creative Director</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Chris Santaiti</div>
+                        <div class="team-member-role">Creative Director</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Kurt Warner</div>
+                        <div class="team-member-role">Creative Director</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Andrew Tucci</div>
+                        <div class="team-member-role">Director of Brand Production</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Tommy Costello</div>
+                        <div class="team-member-role">Executive Producer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-category">
+                <h3>Production — World War Seven (Live Action)</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-member-name">David Shafei</div>
+                        <div class="team-member-role">Director</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Josh Ferrazzano</div>
+                        <div class="team-member-role">Managing Partner</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Sloane Skala</div>
+                        <div class="team-member-role">Executive Producer / Partner</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Kat Garelli</div>
+                        <div class="team-member-role">EP / Head of Production</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Ken Seng</div>
+                        <div class="team-member-role">Director of Photography</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Jerrod Littlejohn</div>
+                        <div class="team-member-role">Production Designer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-category">
+                <h3>Production — Tool of North America (AI/Tech)</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-member-name">Tool of NA Team</div>
+                        <div class="team-member-role">AI Voice, Likeness & Content Engine</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-category">
+                <h3>Post Production</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-member-name">Nick Divers</div>
+                        <div class="team-member-role">Editor — Cabin</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Randy Baublis</div>
+                        <div class="team-member-role">Editor — Cabin</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Dan Marsh</div>
+                        <div class="team-member-role">VFX Supervisor — JAMM Visual</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Ryland Bowen Johnson</div>
+                        <div class="team-member-role">Flame Lead — JAMM Visual</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Ben Martin</div>
+                        <div class="team-member-role">CG Supervisor — JAMM Visual</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Matt Miller</div>
+                        <div class="team-member-role">Sound Design/Mix — Lime</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Peter Lapinski</div>
+                        <div class="team-member-role">Sound Design/Mix — Lime</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="quote-section">
+        <blockquote class="quote">"Well, I'm not firing another baby."</blockquote>
+        <cite class="quote-author">— Creed Bratton (improvised on set)</cite>
+    </section>
+
+    <section id="press">
+        <div class="section-header">
+            <div class="section-label">Resources</div>
+            <h2 class="section-title">Watch & Read</h2>
+        </div>
+        <div class="links-grid">
+            <a href="https://wakeupwithcraig.ai" target="_blank" class="link-card">
+                <div class="link-icon">🌐</div>
+                <div>
+                    <div class="link-text">Official Campaign Site</div>
+                    <div class="link-url">wakeupwithcraig.ai</div>
+                </div>
+            </a>
+            <a href="https://toolofna.com/work/ai/wake-up-with-craig/" target="_blank" class="link-card">
+                <div class="link-icon">🔧</div>
+                <div>
+                    <div class="link-text">Tool of NA Case Study</div>
+                    <div class="link-url">toolofna.com</div>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=omzPdk_ks9Y" target="_blank" class="link-card">
+                <div class="link-icon">▶️</div>
+                <div>
+                    <div class="link-text">Hero Spot (2:45)</div>
+                    <div class="link-url">YouTube</div>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/playlist?list=PLOMz_mCSur8yxv5XS8lRTO5RdRcR-Gzgt" target="_blank" class="link-card">
+                <div class="link-icon">📺</div>
+                <div>
+                    <div class="link-text">Full Video Playlist</div>
+                    <div class="link-url">YouTube</div>
+                </div>
+            </a>
+            <a href="https://www.instagram.com/reel/DLgT4ZqSP-Q/" target="_blank" class="link-card">
+                <div class="link-icon">📱</div>
+                <div>
+                    <div class="link-text">Original "Quitting" Post</div>
+                    <div class="link-url">Instagram</div>
+                </div>
+            </a>
+            <a href="https://www.adweek.com" target="_blank" class="link-card">
+                <div class="link-icon">📰</div>
+                <div>
+                    <div class="link-text">Adweek Deep Dive</div>
+                    <div class="link-url">October 2025</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">🦞</div>
+        <p class="footer-text">Research compiled for Tool of North America</p>
+        <p class="footer-credits">February 2026 • Behind the Scenes / Making Of</p>
+    </footer>
+</body>
+</html>
